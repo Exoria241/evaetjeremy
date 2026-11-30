@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une chasse au trésor rien que pour toi 💌</title>
+<style>
+:root{--bg:#fff1f4;--card:#ffffff;--text:#3a1f2b;--muted:#8a5a6b;--accent:#e63c6e;--accent2:#ff8fab;--ok:#2e9e6a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1017;--card:#2a1822;--text:#ffe9ef;--muted:#d29ab0;--accent:#ff5c8a;--accent2:#ff8fab;--ok:#5fd39b;color-scheme:dark}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--card);max-width:460px;width:100%;border-radius:22px;padding:28px 24px;box-shadow:0 10px 40px rgba(230,60,110,.18);text-align:center}
+h1{font-size:1.6rem;margin:0 0 8px;color:var(--accent)}
+p{line-height:1.55;margin:10px 0}
+.muted{color:var(--muted);font-size:.9rem}
+.big{font-size:3rem;margin:0}
+.bar{height:8px;background:rgba(230,60,110,.15);border-radius:99px;margin:0 0 20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s}
+input{width:100%;padding:13px 14px;border:2px solid var(--accent2);border-radius:14px;font-size:1rem;background:transparent;color:var(--text);font-family:inherit;margin-top:6px}
+input:focus{outline:none;border-color:var(--accent)}
+button{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:13px 22px;font-size:1rem;font-family:inherit;cursor:pointer;margin:8px 4px 0}
+button.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent2)}
+.msg{min-height:1.4em;font-weight:bold;margin-top:10px}
+.shake{animation:s .4s}
+@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.heart{position:fixed;bottom:-30px;font-size:24px;animation:up 3s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script>
+// ====== À PERSONNALISER ======
+var CONFIG = {
+  prenom: "Eva",
+  signature: "Ton chéri",
+  enigmes: [
+    { q: "Tout a commencé en Gabon, dans un lieu qui porte le nom d’un célèbre écrivain français. Quel est ce nom ?", r: ["victor hugo","hugo","victor-hugo"], indice: "Il a écrit Les Misérables… 📚" },
+    { q: "C’est le mois de la rentrée, quand les feuilles commencent à tomber, et celui où tu es devenue officiellement ma moitié. Quel est ce mois ?", r: ["septembre"], indice: "Le 9e mois de l’année 🍂" },
+    { q: "Son nom évoque une étoile qui s’illumine soudainement, et elle est le plus beau cadeau de notre amour. Comment s’appelle-t-elle ?", r: ["nova"], indice: "Quatre lettres, elle brille comme personne ✨" },
+    { q: "Après des années sans se voir, c’est dans cette ville de Bretagne, en pleine nuit, que nos regards se sont enfin recroisés. Laquelle ?", r: ["rennes"], indice: "Capitale de la Bretagne 🌙" },
+    { q: "Dernière énigme : combien d’années avons-nous attendu avant de nous retrouver ?", r: ["7","sept","7 ans","sept ans"], indice: "Un chiffre porte-bonheur 🍀" }
+  ],
+  final: "Sept ans sans se voir, des kilomètres entre nous, et pourtant on s’est retrouvés. Merci d’être toi, merci pour Nova. Je t’aime, et j’ai hâte de te retrouver. 💕",
+  photo: "", // l’adresse ou les données de ta photo
+  legende: "Notre plus belle histoire",
+  surprise: "Ta vraie surprise t’attend… regarde tes messages dans quelques minutes 😏"
+};
+// =============================
+var card=document.getElementById("card"), step=-1;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function hearts(n){for(var i=0;i<n;i++){(function(i){setTimeout(function(){var h=document.createElement("div");h.className="heart";h.textContent=["💖","💕","💗","❤️"][i%4];h.style.left=Math.random()*95+"vw";document.body.appendChild(h);setTimeout(function(){h.remove()},3100)},i*90)})(i)}}
+function render(){
+  var total=CONFIG.enigmes.length;
+  if(step<0){
+    card.innerHTML='<p class="big">💌</p><h1>Coucou '+CONFIG.prenom+'…</h1><p>J’ai préparé une petite chasse au trésor rien que pour toi. '+total+' énigmes à résoudre, et une surprise t’attend à la fin.</p><button id="go">Je suis prête !</button>';
+    document.getElementById("go").onclick=function(){step=0;render()};
+    return;
+  }
+  if(step>=total){
+    card.innerHTML='<p class="big">🎉</p><h1>Bravo '+CONFIG.prenom+' !</h1><p>'+CONFIG.final+'</p>'+(CONFIG.photo?'<img src="'+CONFIG.photo+'" alt="" style="max-width:100%;border-radius:16px;margin:10px 0"><p><b>'+CONFIG.legende+'</b></p>':'<p><b>'+CONFIG.surprise+'</b></p>')+'<p class="muted">— '+CONFIG.signature+'</p><button class="ghost" id="again">Rejouer</button>';
+    document.getElementById("again").onclick=function(){step=-1;render()};
+    hearts(40);
+    return;
+  }
+  var e=CONFIG.enigmes[step];
+  card.innerHTML='<div class="bar"><i style="width:'+(step/total*100)+'%"></i></div><p class="muted">Énigme '+(step+1)+' sur '+total+'</p><p style="font-size:1.15rem">'+e.q+'</p><input id="ans" placeholder="Ta réponse…" autocomplete="off"><div class="msg" id="msg"></div><button id="ok">Valider</button><button class="ghost" id="hint">Un indice</button>';
+  var inp=document.getElementById("ans"),msg=document.getElementById("msg");
+  function check(){
+    var v=norm(inp.value);
+    if(CONFIG.enigmes[step].r.some(function(x){return norm(x)===v})){
+      msg.style.color="var(--ok)";msg.textContent="Bonne réponse ! 💖";hearts(10);
+      setTimeout(function(){step++;render()},900);
+    }else{
+      msg.style.color="var(--accent)";msg.textContent="Hmm, pas tout à fait… réessaie 😘";
+      card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    }
+  }
+  document.getElementById("ok").onclick=check;
+  inp.onkeydown=function(ev){if(ev.key==="Enter")check()};
+  document.getElementById("hint").onclick=function(){msg.style.color="var(--muted)";msg.textContent="💡 "+e.indice};
+}
+render();
+</script>
+</body>
+</html>
